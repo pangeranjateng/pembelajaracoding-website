@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>PANGERAN JATENG | Pusat Belajar Coding Gratis & Modern</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Space Grotesk', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #0a0f1e, #02040c);
+            color: #f0f3fa;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Animasi partikel / bintang dinamis */
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIxLjgiIGZpbGw9IndoaXRlIi8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTUwIiByPSIxLjIiIGZpbGw9IiNmZmZmZmYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzMDAiIHI9IjIiIGZpbGw9IiNmZmQ3MDAiLz48Y2lyY2xlIGN4PSI4MCIgY3k9IjI4MCIgcj0iMSIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPg==') repeat;
+            background-size: 300px;
+            opacity: 0.4;
+            animation: driftStars 120s linear infinite;
+        }
+        @keyframes driftStars {
+            from { transform: translateY(0px) translateX(0px); }
+            to { transform: translateY(-200px) translateX(50px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 25px 60px;
+        }
+
+        /* Navbar glassmorphism */
+        .navbar {
+            backdrop-filter: blur(14px);
+            background: rgba(5, 15, 30, 0.65);
+            border-radius: 80px;
+            padding: 12px 28px;
+            margin: 20px 0 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 200, 100, 0.35);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #FFE6B0, #FF8C42, #FFC857);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .menu a {
+            color: #f0f3fa;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            padding: 6px 12px;
+            border-radius: 40px;
+        }
+        .menu a i { margin-right: 6px; }
+        .menu a:hover { background: #ffb34730; color: #FFD966; transform: translateY(-2px); }
+
+        /* Hero animasi gambar keren */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin: 40px 0 50px;
+            gap: 30px;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-text h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .hero-text .gradient-text {
+            background: linear-gradient(135deg, #FFB347, #FF6A3D, #FFD966);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-animation {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+        .coding-animation {
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, #ffb34720, #ff6a3d10);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: floatGlow 3s infinite alternate;
+        }
+        .coding-animation i {
+            font-size: 8rem;
+            color: #FFB347;
+            filter: drop-shadow(0 0 12px #ffa447);
+            animation: rotateIcon 8s infinite linear;
+        }
+        @keyframes floatGlow {
+            0% { transform: translateY(0px); box-shadow: 0 0 20px #ffb34755; }
+            100% { transform: translateY(-15px); box-shadow: 0 0 45px #ffb347aa; }
+        }
+        @keyframes rotateIcon {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Pencarian teknologi */
+        .search-box {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+        }
+        .search-box input {
+            width: 100%;
+            max-width: 500px;
+            padding: 14px 24px;
+            border-radius: 60px;
+            border: none;
+            background: #0f1422cc;
+            backdrop-filter: blur(8px);
+            color: white;
+            font-size: 1rem;
+            border: 1px solid #ffb34788;
+        }
+
+        /* Grid Teknologi super lengkap */
+        .section-title {
+            font-size: 2rem;
+            margin: 50px 0 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 6px solid #FF8C42;
+            padding-left: 20px;
+        }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 28px;
+            margin: 20px 0;
+        }
+        .tech-card {
+            background: rgba(20, 30, 55, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 22px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 180, 70, 0.2);
+            cursor: pointer;
+        }
+        .tech-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #FFB347;
+            background: rgba(40, 55, 95, 0.85);
+            box-shadow: 0 20px 30px -10px black;
+        }
+        .tech-icon {
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+        }
+        .tech-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+        }
+        .tech-card p {
+            color: #cbd5ff;
+            margin: 12px 0;
+            line-height: 1.4;
+        }
+        .btn-detail {
+            background: none;
+            border: 1px solid #FFB347;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #FFD966;
+            font-weight: bold;
+            margin-top: 12px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .btn-detail:hover {
+            background: #FFB347;
+            color: #0a0f1e;
+        }
+
+        /* Modal penjelasan detail + cara praktek */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #0e1628;
+            max-width: 750px;
+            width: 90%;
+            border-radius: 48px;
+            padding: 30px;
+            border: 1px solid #FFB347;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: fadeUp 0.3s;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .modal-content h2 { color: #FFB347; margin-bottom: 15px; }
+        .modal-content h3 { margin: 15px 0 8px; color: #FFD966; }
+        .close-modal {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+        }
+        pre {
+            background: #010511;
+            padding: 12px;
+            border-radius: 20px;
+            overflow-x: auto;
+            font-family: monospace;
+            margin: 15px 0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 70px;
+            padding: 30px;
+            border-top: 1px solid rgba(255,200,100,0.2);
+        }
+        @media (max-width: 780px) {
+            .hero-text h2 { font-size: 2rem; }
+            .navbar { flex-direction: column; gap: 12px; }
+        }
+        .lang-badge {
+            background: #1e2a3a;
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+<div class="stars-bg"></div>
+<div class="container">
+    <!-- Navbar menu lengkap Indonesia + global -->
+    <nav class="navbar">
+        <div class="logo"><h1><i class="fas fa-crown"></i> PANGERAN JATENG</h1></div>
+        <div class="menu">
+            <a href="#home"><i class="fas fa-home"></i> Beranda</a>
+            <a href="#tech"><i class="fas fa-code"></i> Teknologi</a>
+            <a href="#cara"><i class="fas fa-play-circle"></i> Cara Praktek</a>
+            <a href="#global"><i class="fas fa-globe"></i> Dunia</a>
+        </div>
+    </nav>
+
+    <!-- Hero dengan animasi gambar keren -->
+    <div id="home" class="hero">
+        <div class="hero-text">
+            <h2>Belajar <span class="gradient-text">Coding Gratis</span><br>Dari Nol Hingga Mahir</h2>
+            <p style="margin: 20px 0; font-size: 1.1rem;">HTML, CSS, JavaScript, React, Python, Java, PHP, C, C++, AWS, AI/ML, Git, SQL, Cybersecurity & lebih! 🚀</p>
+            <div><span class="lang-badge"><i class="fas fa-flag-checkered"></i> Indonesia & Global</span></div>
+        </div>
+        <div class="hero-animation">
+            <div class="coding-animation">
+                <i class="fas fa-laptop-code"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search filter -->
+    <div class="search-box">
+        <input type="text" id="searchTech" placeholder="🔍 Cari teknologi... Contoh: Python, JavaScript, AI..." onkeyup="filterTech()">
+    </div>
+
+    <!-- Daftar lengkap 15+ teknologi dengan detail -->
+    <div id="tech">
+        <div class="section-title"><i class="fas fa-microchip"></i> 📚 Semua Teknologi & Bahasa Pemrograman</div>
+        <div class="tech-grid" id="techGrid"></div>
+    </div>
+
+    <!-- Bagian cara menjalankan / mempraktekkan secara umum -->
+    <div id="cara" style="background: rgba(0,0,0,0.4); border-radius: 44px; padding: 35px; margin: 40px 0;">
+        <h2><i class="fas fa-chalkboard-user"></i> 🛠️ Cara Menjalankan & Mempraktikkan Setiap Teknologi</h2>
+        <p style="margin: 15px 0;">Website ini menyediakan <strong>penjelasan komplit + kode contoh + link source</strong>. Setiap kartu teknologi memiliki tombol "Detail" yang berisi:</p>
+        <ul style="margin-left: 30px; line-height: 1.7;">
+            <li>✅ Penjelasan singkat & manfaat belajar</li>
+            <li>✅ Software / tools yang diperlukan</li>
+            <li>✅ Contoh kode sederhana (Hello World atau dasar)</li>
+            <li>✅ Cara menjalankan di lokal / online (VS Code, terminal, browser, dsb)</li>
+            <li>✅ Sumber belajar gratis rekomendasi</li>
+        </ul>
+        <p style="margin-top: 20px;"><strong>💡 Tips:</strong> Klik tombol <i class="fas fa-info-circle"></i> <strong>"Detail & Praktek"</strong> pada kartu favoritmu, maka akan muncul modal lengkap dengan panduan step-by-step.</p>
+    </div>
+
+    <!-- menu global / indonesia komplit -->
+    <div id="global" class="section-title"><i class="fas fa-hand-peace"></i> 🇮🇩 Bahasa Indonesia & Komunitas Global</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; background: #0f172fb3; border-radius: 38px; padding: 28px;">
+        <div><i class="fas fa-language"></i> <strong>INDONESIA</strong><br>Seluruh materi tersedia dalam Bahasa Indonesia + istilah teknis global. Cocok untuk siswa & developer tanah air.</div>.</div>
+    </div>
+    <footer>
+        <p>© 2026 PANGERAN JATENG — Platform Belajar Coding Terlengkap & Gratis | #BisaKarenaTerbiasa</p>
+        <p><i class="fas fa-heart" style="color:#ff6b6b;"></i> Dukung anak muda Indonesia berkarya di dunia teknologi</p>
+    </footer>
+</div>
+
+<!-- Modal untuk detail -->
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal()">&times;</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    // Dataset semua teknologi (nama, icon, penjelasan, cara praktek, kode)
+    const techData = [
+        { name: "HTML", icon: "fab fa-html5", color: "#E34F26", desc: "Kerangka dasar website. Wajib untuk semua web developer.", how: "Gunakan text editor (VS Code). Buat file index.html, tulis kode HTML, buka di browser.", code: "<!DOCTYPE html>\n<html>\n<head><title>Halo</title></head>\n<body><h1>Pangeran Jateng</h1></body>\n</html>" },
+        { name: "CSS", icon: "fab fa-css3-alt", color: "#1572B6", desc: "Mempercantik tampilan website dengan styling modern.", how: "Buat file style.css, hubungkan ke HTML dengan <link>. Praktekkan properti flex/grid.", code: "body { background: linear-gradient(45deg, #141E30, #243B55); color: white; }" },
+        { name: "JavaScript", icon: "fab fa-js", color: "#F7DF1E", desc: "Interaktivitas, logika, dan dinamis di web.", how: "Tulis di <script> atau file .js, jalankan di browser console.", code: "console.log('Pangeran Jateng JS'); alert('Belajar Yuk!');" },
+        { name: "React", icon: "fab fa-react", color: "#61DAFB", desc: "Library front-end modern untuk membuat UI interaktif.", how: "install Node.js, lalu npx create-react-app my-app, npm start.", code: "function App() { return <h1>Halo React</h1>; }" },
+        { name: "Python", icon: "fab fa-python", color: "#3776AB", desc: "Serbaguna: AI, backend, data science.", how: "Install Python, gunakan IDLE atau VS Code, jalankan python file.py", code: "print('Selamat datang di Python, Pangeran Jateng!')" },
+        { name: "Java", icon: "fab fa-java", color: "#007396", desc: "Object-oriented, dipakai enterprise & Android.", how: "Install JDK, compile javac Main.java, java Main", code: "public class Main { public static void main(String[] args) { System.out.println(\"Java OKE\"); } }" },
+        { name: "PHP", icon: "fab fa-php", color: "#777BB4", desc: "Backend scripting untuk web dinamis.", how: "Gunakan XAMPP, simpan file di htdocs, buka localhost/folder", code: "<?php echo 'Belajar PHP bareng Pangeran Jateng'; ?>" },
+        { name: "Cybersecurity", icon: "fas fa-shield-alt", color: "#2C9C64", desc: "Melindungi sistem dari ancaman digital.", how: "Pelajari ethical hacking dengan Kali Linux, coba capture the flag (CTF).", code: "nmap -sV target.com # contoh tool scanning" },
+        { name: "C", icon: "fas fa-microchip", color: "#A8B9CC", desc: "Bahasa pemrograman prosedural, dasar sistem operasi.", how: "Install GCC, tulis kode .c, compile gcc program.c -o program", code: "#include <stdio.h>\nint main() { printf(\"C untuk performa\"); return 0; }" },
+        { name: "C++", icon: "fas fa-cogs", color: "#00599C", desc: "Pengembangan game, software berat.", how: "Gunakan Visual Studio atau Code::Blocks, compile .cpp", code: "#include <iostream>\nusing namespace std;\nint main() { cout << \"C++ Power\"; return 0; }" },
+        { name: "AWS", icon: "fab fa-aws", color: "#FF9900", desc: "Cloud computing, deploy aplikasi skalabel.", how: "Buat akun AWS Free Tier, coba EC2, S3, atau Lambda.", code: "aws s3 ls # Command line AWS CLI" },
+        { name: "AI / Machine Learning", icon: "fas fa-brain", color: "#D2691E", desc: "Membuat sistem cerdas menggunakan Python (TensorFlow, Scikit-learn).", how: "Install Python, Jupyter Notebook, lalu library scikit-learn.", code: "from sklearn import datasets\nmodel = ..." },
+        { name: "Git", icon: "fab fa-git-alt", color: "#F05032", desc: "Version control untuk kolaborasi kode.", how: "Install Git, perintah: git init, git add, git commit -m 'pesan'.", code: "git clone https://github.com/username/repo.git" },
+        { name: "SQL", icon: "fas fa-database", color: "#4479A1", desc: "Mengelola database relasional.", how: "Pakai MySQL, PostgreSQL, atau SQLite, jalankan query di terminal/phpMyAdmin.", code: "SELECT * FROM users WHERE id = 1;" }
+    ];
+
+    function renderTech() {
+        const grid = document.getElementById('techGrid');
+        grid.innerHTML = '';
+        techData.forEach(tech => {
+            const card = document.createElement('div');
+            card.className = 'tech-card';
+            card.setAttribute('data-name', tech.name.toLowerCase());
+            card.innerHTML = `
+                <div class="tech-icon" style="color:${tech.color}"><i class="${tech.icon}"></i></div>
+                <h3>${tech.name}</h3>
+                <p>${tech.desc.substring(0, 90)}...</p>
+                <button class="btn-detail" onclick="showDetail('${tech.name}')"><i class="fas fa-info-circle"></i> Detail & Praktek</button>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function showDetail(techName) {
+        const tech = techData.find(t => t.name === techName);
+        if(!tech) return;
+        const modalBody = document.getElementById('modalBody');
+        modalBody.innerHTML = `
+            <h2><i class="${tech.icon}" style="color:${tech.color}"></i> ${tech.name}</h2>
+            <p><strong>📖 Penjelasan:</strong> ${tech.desc}</p>
+            <h3>🛠️ Cara Menjalankan / Mempraktikkan:</h3>
+            <p>${tech.how}</p>
+            <h3>💻 Contoh Kode Dasar (Hello World / Sederhana):</h3>
+            <pre><code>${escapeHtml(tech.code)}</code></pre>
+            <h3>✨ Langkah-Langkah Detail:</h3>
+            <ul>
+                <li>1. Install tools yang diperlukan: ${tech.name === 'React' ? 'Node.js & npm' : tech.name === 'Python' ? 'Python interpreter' : tech.name === 'Java' ? 'JDK' : 'Text editor / IDE'}.</li>
+                <li>2. Buat file dengan ekstensi sesuai (misal .html, .js, .py, .java, .cpp, .sql).</li>
+                <li>3. Copy kode contoh di atas, simpan.</li>
+                <li>4. Jalankan sesuai petunjuk: ${tech.name === 'HTML' ? 'buka dengan browser' : tech.name === 'Python' ? 'python namafile.py' : tech.name === 'JavaScript' ? 'buka file HTML atau jalankan di console' : 'ikuti panduan di terminal/IDE'}</li>
+                <li>5. Eksperimen modifikasi kode untuk pemahaman lebih dalam.</li>
+            </ul>
+            <h3>🌐 Sumber Belajar Gratis:</h3>
+            <p>📘 Dokumentasi resmi, W3Schools, MDN Web Docs (untuk web), YouTube PANGERAN JATENG, dan komunitas Telegram.</p>
+            <p><i class="fas fa-check-circle" style="color:#2ecc71;"></i> Praktik minimal 15 menit setiap hari untuk hasil maksimal.</p>
+        `;
+        document.getElementById('detailModal').style.display = 'flex';
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function filterTech() {
+        const keyword = document.getElementById('searchTech').value.toLowerCase();
+        const cards = document.querySelectorAll('.tech-card');
+        cards.forEach(card => {
+            const name = card.getAttribute('data-name') || card.querySelector('h3')?.innerText.toLowerCase();
+            if(name.includes(keyword)) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function closeModal() {
+        document.getElementById('detailModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        const modal = document.getElementById('detailModal');
+        if(event.target === modal) closeModal();
+    }
+
+    renderTech();
+    // tambahkan atribut data-name tambahan
+    document.querySelectorAll('.tech-card').forEach((card, idx) => {
+        const name = techData[idx].name.toLowerCase();
+        card.setAttribute('data-name', name);
+    });
+</script>
+</body>
+</html>
